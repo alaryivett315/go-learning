@@ -29,6 +29,12 @@ var options = map[string]string{
 var dirPath = "docs"
 
 func runNotebook() {
+	createDirError := os.MkdirAll(dirPath, 0755)
+	if createDirError != nil {
+		fmt.Println("Ошибка создания папки для заметок: ", createDirError)
+		return
+	}
+
 	setupSignalHandler()
 	createMainMenu()
 }
